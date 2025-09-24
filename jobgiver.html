@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Your Vacancy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1c1c44);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      opacity: 0.2;
+      z-index: -1;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 30px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border-radius: 15px;
+      padding: 40px;
+      width: 400px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+      margin-top: 140px;
+    }
+
+    .form-container h2 {
+      margin-bottom: 25px;
+      font-size: 1.8em;
+      color: #fff;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-size: 1em;
+      margin: 15px 0 8px;
+      color: #ddd;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 9px;
+      outline: none;
+      font-size: 1em;
+      margin-bottom: 15px;
+      resize: none;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ffdd57, #ff8c42);
+      color: #111;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #ffe173, #ffa85c);
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 221, 87, 0.7);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>REGISTER YOUR VACANCY</h1>
+  </header>
+
+  <div class="form-container">
+    <h2>Register Details</h2>
+    <form action="jobvaccancy.php" method="post">
+      <label for="Organization">Organization Name:</label>
+      <input type="text" placeholder="Enter Organization Name" id="Organization" name="uname" required>
+
+      <label for="role">Job Role:</label>
+      <input type="text" placeholder="Enter Job Role" id="role" name="rol" required>
+
+      <label for="tm">Timing:</label>
+      <input type="text" placeholder="Enter Timing" id="tm" name="time" required>
+
+      <label for="num">Cell Number:</label>
+      <input type="text" placeholder="Enter Cell Number" id="num" name="num" required>
+
+      <label for="add">Address:</label>
+      <textarea placeholder="Enter Address" id="add" name="address" rows="4" required></textarea>
+
+      <div class="btn-group">
+        <button type="submit">Submit</button>
+        <button type="button" onclick="window.location.href='home.html'">Home</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

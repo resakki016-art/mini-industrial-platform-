@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Find</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      color: #fff;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1c1c44);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      opacity: 0.2;
+      z-index: -1;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(6px);
+      width: 100%;
+      height: 110px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      color: #fff;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.7);
+    }
+
+    header button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 25px;
+      border: none;
+      font-size: 1em;
+      font-weight: 600;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    header button:hover {
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    header .logout {
+      right: 20px;
+      background: linear-gradient(135deg, #ffdd57, #ff8c42);
+      color: #111;
+    }
+
+    header .home {
+      left: 20px;
+      background: #f0f0f0;
+      color: rgba(0,4,32,0.856);
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border-radius: 15px;
+      padding: 25px;
+      margin: 25px auto;
+      width: 90%;
+      max-width: 800px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 1.2s ease;
+    }
+
+    form div {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 1.1em;
+      display: block;
+      margin-bottom: 8px;
+      color: #eee;
+    }
+
+    input, select {
+      width: 100%;
+      max-width: 350px;
+      padding: 10px 15px;
+      border-radius: 9px;
+      border: none;
+      outline: none;
+      font-size: 1em;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+
+    button.submit {
+      background: linear-gradient(135deg, #ffdd57, #ff8c42);
+      color: #111;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 25px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    button.submit:hover {
+      transform: scale(1.08);
+      background: linear-gradient(135deg, #ffe173, #ffa85c);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 12px rgba(255,221,87,0.7);
+    }
+
+    hr {
+      margin: 20px 0;
+      border: none;
+      height: 2px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .about {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border-radius: 15px;
+      padding: 25px;
+      margin: 30px auto;
+      width: 90%;
+      max-width: 800px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      animation: fadeIn 1.5s ease;
+      color: #fff;
+    }
+
+    .about h3 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 1.6em;
+    }
+
+    .about p {
+      text-align: center;
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FIND YOUR JOB</h1>
+    <button class="logout" onclick="window.location.href='Logout.php'">LOG OUT</button>
+    <button class="home" onclick="window.location.href='home.html'">HOME</button>
+  </header>
+
+  <form action="jobseekers.php" method="POST">
+    <div>
+      <label for="Job"><b>Enter Job Name:</b></label>
+      <input type="text" placeholder="Search your Jobs" id="Job" name="jOb">
+      <button type="submit" class="submit">SUBMIT</button>
+    </div>
+  </form>
+
+  <form action="jobseekers2.php" method="POST">
+    <div>
+      <label for="Jobs"><b>Enter Organization Name:</b></label>
+      <input type="text" placeholder="Organization Name" id="Jobs" name="jobs">
+      <button type="submit" class="submit">SUBMIT</button>
+    </div>
+  </form>
+
+  <form action="jobseekers3.php" method="POST">
+    <div>
+      <label for="District"><b>Select District:</b></label>
+      <select name="District" id="District" size="10">
+        <option value="">Select District</option>
+        <option value="Ariyalur">Ariyalur</option>
+        <option value="Chengalpattu">Chengalpattu</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Coimbatore">Coimbatore</option>
+        <option value="Cuddalore">Cuddalore</option>
+        <option value="Dharmapuri">Dharmapuri</option>
+        <option value="Dindigul">Dindigul</option>
+        <option value="Erode">Erode</option>
+        <option value="Kallakurichi">Kallakurichi</option>
+        <option value="Kanchipuram">Kanchipuram</option>
+        <option value="Kanniyakumari">Kanniyakumari</option>
+        <option value="Karur">Karur</option>
+        <option value="Krishnagiri">Krishnagiri</option>
+        <option value="Madurai">Madurai</option>
+        <option value="Mayiladuthurai">Mayiladuthurai</option>
+        <option value="Nagapattinam">Nagapattinam</option>
+        <option value="Namakkal">Namakkal</option>
+        <option value="Nilgiris">Nilgiris</option>
+        <option value="Perambalur">Perambalur</option>
+        <option value="Pudukkottai">Pudukkottai</option>
+        <option value="Ramanathapuram">Ramanathapuram</option>
+        <option value="Ranipet">Ranipet</option>
+        <option value="Salem">Salem</option>
+        <option value="Sivaganga">Sivaganga</option>
+        <option value="Tenkasi">Tenkasi</option>
+        <option value="Thanjavur">Thanjavur</option>
+        <option value="Theni">Theni</option>
+        <option value="Thiruvallur">Thiruvallur</option>
+        <option value="Thiruvarur">Thiruvarur</option>
+        <option value="Thoothukudi">Thoothukudi</option>
+        <option value="Tiruchirappalli">Tiruchirappalli</option>
+        <option value="Tirunelveli">Tirunelveli</option>
+        <option value="Tirupathur">Tirupathur</option>
+        <option value="Tiruppur">Tiruppur</option>
+        <option value="Tiruvannamalai">Tiruvannamalai</option>
+        <option value="Vellore">Vellore</option>
+        <option value="Villupuram">Villupuram</option>
+        <option value="Virudhunagar">Virudhunagar</option>
+      </select>
+    </div>
+    <button type="submit" class="submit">SUBMIT</button>
+  </form>
+
+  <div class="about">
+    <h3>About this Website</h3>
+    <hr>
+    <p>This website allows you to find jobs and also post job opportunities. It is completely free. Keep searching continuously for 1-2 months and you will find a job.</p>
+    <p>On this page, you can search for jobs based on your district, organization name, or job role.</p>
+    <p>If you enter the organization name and job role with the correct spelling, the available jobs will be displayed.</p>
+  </div>
+</body>
+</html>
